@@ -54,3 +54,6 @@ next-env.d.ts
 # Wrangler runtime output
 .wrangler/
 
+
+# OpenNext Cloudflare build output
+/.open-next/

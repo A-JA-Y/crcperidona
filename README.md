@@ -20,8 +20,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Scripts
 
 - `npm run dev` — start the dev server
-- `npm run build` — production build (runs `next-sitemap` postbuild to regenerate the sitemap)
-- `npm run start` — serve the production build
+- `npm run build` — OpenNext Cloudflare build: runs `next build`, then bundles the Worker into `.open-next/`
+- `npm run build:next` — plain `next build` only (no Worker bundle)
+- `npm run preview` — build, then run the Worker locally
+- `npm run deploy` — build, then deploy the Worker
 - `npm run lint` — run ESLint
 
 ## Structure
@@ -34,19 +36,19 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Deploying to Cloudflare
 
-The site is a static export (`output: "export"`), so `npm run build` writes the whole site to `out/`. `wrangler.jsonc` serves that folder as static assets on Cloudflare Workers.
+The site runs as a Cloudflare Worker through [OpenNext](https://opennext.js.org/cloudflare). `npm run build` writes the Worker to `.open-next/`, and `wrangler.jsonc` deploys it.
 
-In the Cloudflare dashboard, connect this repository and use:
+In the Cloudflare dashboard (Workers Builds), use:
 
 - **Build command:** `npm run build`
-- **Deploy command:** `npx wrangler deploy`
+- **Deploy command:** `npx wrangler deploy` (Wrangler detects OpenNext and runs `opennextjs-cloudflare deploy`)
 
-The Worker name in `wrangler.jsonc` (`crcperidona`) must match the Worker name in your Cloudflare account.
+`open-next.config.ts` sets OpenNext's own build step to `npx next build`, so `npm run build` does not call itself.
 
 To deploy from your own machine:
 
 ```bash
-npm run build && npx wrangler deploy
+npm run deploy
 ```
 
-Note: `next-sitemap` runs after the export, so it rewrites `public/sitemap.xml` but not `out/sitemap.xml`. The deployed sitemap is the committed `public/sitemap.xml`; add new pages to it by hand (or rebuild twice).
+The sitemap is served by `app/sitemap.ts`. Add new hand-built pages to its `STATIC_PATHS` list.
