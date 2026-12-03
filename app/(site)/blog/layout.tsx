@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blogs | CRC The Peridona",
+export const metadata: Metadata = pageMetadata({
+  title: "Investment Guides & Insights | CRC The Peridona",
   description:
-    "Read the latest insights, investment guides, and real estate trends around CRC The Peridona, Jaypee Greens, Greater Noida and the Yamuna Expressway.",
-};
+    "Investment and buyer's guides plus real estate insights on CRC The Peridona, Jaypee Greens and Greater Noida's luxury market, clearly explained.",
+  path: "/blog",
+});
 
 export default function BlogsLayout({
   children,

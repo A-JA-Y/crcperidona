@@ -231,10 +231,10 @@ export const blogData: BlogMeta[] = [
       "How the Noida International Airport at Jewar, NCR's luxury housing upcycle, and a limited inventory of 341 residences make CRC The Peridona at Jaypee Greens one of 2026's most compelling investment stories.",
 
     metaTitle:
-      "Jewar Airport & CRC The Peridona: NCR Luxury Investment Outlook 2026",
+      "Jewar Airport & CRC The Peridona: 2026 Investment Outlook",
 
     metaDescription:
-      "Jewar Noida International Airport (~35 km via Yamuna Expressway) is reshaping Greater Noida real estate. Explore why CRC The Peridona — 341 low-density residences at Jaypee Greens with a global design team — is 2026's standout luxury investment.",
+      "Jewar Airport is about 35 km from CRC The Peridona via the Yamuna Expressway. What the airport means for 341 low-density homes at Jaypee Greens in 2026.",
 
     keywords: [
       "CRC The Peridona",
@@ -585,3 +585,13 @@ export const blogData: BlogMeta[] = [
     },
   },
 ];
+
+/**
+ * Posts whose address now 301-redirects elsewhere (see next.config.ts). They stay in
+ * the data above for reference but are never linked, so no page links to a redirect.
+ */
+export const REDIRECTED_BLOG_SLUGS = ["crc-the-peridona-greater-noida-buyers-guide-2026"];
+
+export const linkableBlogs = blogData.filter(
+  (b) => !REDIRECTED_BLOG_SLUGS.includes(b.slug)
+);

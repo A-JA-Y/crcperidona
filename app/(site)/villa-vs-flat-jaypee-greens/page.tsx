@@ -161,8 +161,9 @@ export default function VillaVsFlatPage() {
           </p>
           <p className={prose.p}>
             This guide settles villa vs flat in Jaypee Greens for buyers at the top end. If you’re
-            still asking “villa or flat, which is better?”, the answer here depends less on cost and
-            more on how you want to live.
+            still asking which is better, villa or flat, the answer here depends less on cost and
+            more on how you want to live. Villa vs flat, which is better for you comes down to the
+            six tests below: price, privacy, views, upkeep, timing and resale.
           </p>
 
           {/* Difference Between Villa and Flat */}

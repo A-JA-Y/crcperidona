@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy & Disclaimer | CRC The Peridona",
   description:
-    "Privacy policy and disclaimer for the CRC The Peridona marketing website. Read terms of use and information disclaimer.",
-  alternates: { canonical: "https://thecrcperidona.com/privacy-policy" },
-};
+    "Privacy policy and disclaimer for the CRC The Peridona marketing website: how enquiry details are used and why project information is indicative.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Privacy Policy", path: "/privacy-policy" }])} />
       <PageBanner
+        as="h1"
         eyebrow="Legal"
         title="Privacy Policy / Disclaimer"
         subtitle="Please read the following terms before using this website."
       />
 
       <section className="w-full bg-white py-16 px-6">
-        <div className="max-w-3xl mx-auto flex flex-col gap-8 text-sm text-gray-600 leading-relaxed">
+        <div className="max-w-3xl mx-auto flex flex-col gap-8 text-sm text-gray-700 leading-relaxed">
           <div>
             <h2 className="text-lg font-semibold text-gray-900 mb-3">Disclaimer</h2>
             <p>
@@ -52,6 +57,38 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">What We Collect and Why</h2>
+            <p>
+              Enquiry forms ask for your name, phone number and, where offered, your email address.
+              We use them to call or message you back, to send the brochure, price list or floor
+              plans you requested, and to arrange a site visit.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">Cookies and Analytics</h2>
+            <p>
+              This website uses Google Tag Manager and Microsoft Clarity to
+              understand which pages are useful and where visitors leave. These tools may set
+              cookies or record anonymised usage such as pages viewed, clicks and device type. You can block or delete
+              cookies in your browser settings; the website will still work.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900 mb-3">Your Choices</h2>
+            <p>
+              You can ask us to stop contacting you, or to correct or delete the details you
+              shared, at any time by calling +91 7304216059 or using the Contact Us page. See also
+              our{" "}
+              <Link href="/terms-of-use" className="text-[#8a6416] underline">
+                Terms of Use
+              </Link>
+              .
+            </p>
+          </div>
+
+          <div>
             <h2 className="text-lg font-semibold text-gray-900 mb-3">Accuracy of Information</h2>
             <p>
               Project details, pricing, floor plans, and availability mentioned on this
@@ -66,9 +103,9 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-lg font-semibold text-gray-900 mb-3">Contact</h2>
             <p>
               For any queries regarding this website, please visit our{" "}
-              <a href="/contact-us" className="text-[#DCA54A] hover:underline">
+              <Link href="/contact-us" className="text-[#8a6416] underline">
                 Contact Us
-              </a>{" "}
+              </Link>{" "}
               page or call +91 7304216059.
             </p>
           </div>

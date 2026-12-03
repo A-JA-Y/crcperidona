@@ -40,9 +40,9 @@ export default function PlansSection() {
 
         {/* Heading */}
         <div className="text-center" data-reveal>
-          <h6 className="uppercase text-xs tracking-widest text-[#DCA54A] mb-3">
+          <p className="uppercase text-xs tracking-widest text-[#DCA54A] mb-3">
             Floor Plans
-          </h6>
+          </p>
 
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
             Explore Available Layouts
@@ -97,9 +97,9 @@ export default function PlansSection() {
         <div className="flex flex-col items-center text-center mt-6" data-reveal>
 
           {/* Sub heading */}
-          <h6 className="text-gold-gradient text-xl md:text-2xl font-semibold mb-2">
+          <h3 className="text-gold-gradient text-xl md:text-2xl font-semibold mb-2">
             Project Brochure
-          </h6>
+          </h3>
 
           <p className="text-gray-600 text-sm mb-6 max-w-lg">
             Get the complete overview of CRC The Peridona — the 6.80-acre enclave

@@ -34,6 +34,7 @@ function SliderField({ label, min, max, step, value, onChange, pillLabel, rightL
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
+          aria-label={label}
           className="absolute inset-0 w-full opacity-0 cursor-pointer"
         />
       </div>
@@ -64,9 +65,9 @@ export default function EmiCalculator() {
   return (
     <section className="w-full bg-[#FAF8F4] flex flex-col items-center py-16 px-6 box-border">
       <div className="text-center mb-8" data-reveal>
-        <h6 className="uppercase text-xs tracking-widest text-[#DCA54A] mb-3">
+        <p className="uppercase text-xs tracking-widest text-[#DCA54A] mb-3">
           Plan Your Investment
-        </h6>
+        </p>
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
           Estimate Your EMI
         </h2>
@@ -94,6 +95,7 @@ export default function EmiCalculator() {
               type="number"
               value={loan}
               onChange={(e) => setLoan(Number(e.target.value))}
+              aria-label="Loan amount in rupees"
               className="flex-1 border-none outline-none text-[clamp(20px,5vw,28px)] font-bold bg-transparent text-gray-900 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
             <span className="text-gray-300 text-lg ml-1.5">₹</span>

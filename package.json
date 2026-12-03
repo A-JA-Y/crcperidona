@@ -3,13 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-  
     "prebuild": "node scripts/sync-studio-blocks.mjs",
     "dev": "next dev",
     "build": "next build",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
-  
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -39,5 +37,12 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.168.0"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ]
 }

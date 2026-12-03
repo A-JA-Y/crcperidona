@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Amenities from "@/components/Amenities";
 import ModalWrapper from "@/components/ModalWrapper";
@@ -8,12 +9,12 @@ import ProjectSnapshot, { RERA_NO, ReraLink } from "@/components/ProjectSnapshot
 import { prose } from "@/utils/prose";
 import heroImg from "@/assets-crc/galleryHero.webp";
 
-export const metadata: Metadata = {
-  title: "CRC The Peridona Amenities | 1.8 Lakh Sq Ft Club & Rooftop Skydeck",
+export const metadata: Metadata = pageMetadata({
+  title: "CRC The Peridona Amenities: 1.8 Lakh Sq Ft Club & Skydeck",
   description:
-    "Inside the amenities at CRC The Peridona, Jaypee Greens — a 1.8 lakh sq ft Rockwell Group clubhouse, a 75,500 sq ft rooftop skydeck, ice rink, theatres and observatories.",
-  alternates: { canonical: "https://thecrcperidona.com/amenities" },
-};
+    "CRC The Peridona amenities include a 1.8 lakh sq ft Rockwell Group clubhouse, a 75,500 sq ft rooftop skydeck, ice rink, theatres and observatories.",
+  path: "/amenities",
+});
 
 const clubGroups = [
   {

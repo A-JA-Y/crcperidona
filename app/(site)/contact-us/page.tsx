@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, ORIGIN, PROJECT_ADDRESS, breadcrumbs } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
 import ContactForm from "@/components/ContactForm";
 import EnquirySection from "@/components/EnquirySection";
@@ -9,12 +11,12 @@ import SimpleTable from "@/components/SimpleTable";
 import { RERA_NO, ReraLink, SALES_PHONE, SALES_PHONE_HREF } from "@/components/ProjectSnapshot";
 import { prose } from "@/utils/prose";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | CRC The Peridona, Jaypee Greens Greater Noida",
   description:
     "Enquire about CRC The Peridona at Jaypee Greens, Greater Noida. Request the price list, floor plans or brochure, or book a site visit. Call +91 7304216059.",
-  alternates: { canonical: "https://thecrcperidona.com/contact-us" },
-};
+  path: "/contact-us",
+});
 
 const whatWeSend = [
   {
@@ -39,9 +41,28 @@ const whatWeSend = [
   },
 ];
 
+const jsonLd = [
+  breadcrumbs([{ name: "Contact Us", path: "/contact-us" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    url: `${ORIGIN}/contact-us`,
+    name: "Contact CRC The Peridona",
+    about: { "@id": `${ORIGIN}/#residence` },
+    mainEntity: {
+      "@type": "RealEstateAgent",
+      name: "CRC The Peridona - Authorised Channel Partner",
+      url: `${ORIGIN}/`,
+      telephone: "+91-7304216059",
+      address: PROJECT_ADDRESS,
+    },
+  },
+];
+
 export default function ContactUsPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageBanner
         eyebrow="Get in Touch"
         title="Contact Us"

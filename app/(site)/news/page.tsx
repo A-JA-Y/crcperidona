@@ -8,6 +8,29 @@ import StickyDownloadButton from "@/components/StickyButton";
 import CtaRow from "@/components/CtaRow";
 import ProjectSnapshot from "@/components/ProjectSnapshot";
 import { prose } from "@/utils/prose";
+import JsonLd from "@/components/JsonLd";
+import { ORIGIN, PUBLISHER_ORG, breadcrumbs } from "@/lib/seo";
+
+const newsJsonLd = [
+  breadcrumbs([{ name: "News", path: "/news" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${ORIGIN}/news#page`,
+    url: `${ORIGIN}/news`,
+    name: "Jewar Airport News & Circle Rate Updates | CRC The Peridona",
+    publisher: PUBLISHER_ORG,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: NewsData.map((n, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${ORIGIN}/news/${n.slug}`,
+        name: n.title,
+      })),
+    },
+  },
+];
 
 type News = {
   id: string;
@@ -63,6 +86,7 @@ export default function NewsPage() {
 
   return (
     <section className="w-full min-h-screen bg-white">
+      <JsonLd data={newsJsonLd} />
 
       {/* ── HERO ── */}
       <div className="bg-gray-50 border-b border-gray-100 px-6 pt-12 pb-8">
@@ -73,7 +97,7 @@ export default function NewsPage() {
           </p>
 
           <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4 leading-tight">
-            Market &amp; Infrastructure Updates
+            Jewar Airport News, Circle Rates &amp; Market Updates
           </h1>
           <p className="text-lg text-gray-700 font-medium mb-3">Things that actually move the number.</p>
           <p className="text-sm md:text-base text-gray-600 leading-relaxed max-w-3xl mb-8">
@@ -92,6 +116,7 @@ export default function NewsPage() {
                   src={featured.image}
                   alt={featured.title}
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -158,6 +183,8 @@ export default function NewsPage() {
                       src={news.image}
                       alt={news.title}
                       fill
+                      loading="lazy"
+                      sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover"
                     />
                   </div>
@@ -188,6 +215,35 @@ export default function NewsPage() {
             ))}
           </div>
         )}
+      </div>
+
+      {/* ── JEWAR AIRPORT ── */}
+      <div className="max-w-5xl mx-auto px-6 pb-16">
+        <h2 className={prose.h2}>Jewar Airport News and What It Means for Jaypee Greens</h2>
+        <p className={prose.p}>
+          Noida International Airport at Jewar is the single development buyers here ask about
+          most. CRC The Peridona sits about 35 km from the airport, at C1, Jaypee Greens, roughly
+          2 km from Pari Chowk with direct access to the Yamuna Expressway, the corridor the airport
+          sits on. Every airport milestone — opening dates, flight operations, road and metro links
+          to Greater Noida — is logged on this page as it is announced, with what it changes for the
+          township.
+        </p>
+        <p className={prose.p}>
+          We keep the reporting separate from the sales case. An airport opening tends to lift
+          land values and circle rates along the corridor, which helps valuations but also raises
+          stamp duty and registration costs. Both sides go on the page.
+        </p>
+        <p className={prose.p}>
+          For the longer view, read{" "}
+          <Link href="/blog/jewar-airport-crc-the-peridona-investment-2026" className={prose.link}>
+            Jewar Airport and CRC The Peridona as an investment
+          </Link>
+          , and see the{" "}
+          <Link href="/location-connectivity" className={prose.link}>
+            location and connectivity guide
+          </Link>{" "}
+          for distances from the project to Pari Chowk, the expressways and both airports.
+        </p>
       </div>
 
       {/* ── WHAT WE TRACK ── */}

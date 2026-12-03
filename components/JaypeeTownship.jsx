@@ -34,9 +34,9 @@ export default function JaypeeTownship() {
       <div className="max-w-6xl mx-auto">
 
         {/* Label */}
-        <h6 className="text-center uppercase mb-3 text-[#c8922a] tracking-widest text-sm" data-reveal>
+        <p className="text-center uppercase mb-3 text-[#c8922a] tracking-widest text-sm" data-reveal>
           The Township
-        </h6>
+        </p>
 
         {/* Heading */}
         <h2 className="text-center font-semibold text-gray-900 mb-4 text-[clamp(2rem,4vw,2.6rem)] leading-tight" data-reveal>

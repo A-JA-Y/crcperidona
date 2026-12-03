@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, DEFAULT_OG_IMAGE, ORIGIN, breadcrumbs } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
 import EmiCalculator from "@/components/EmiCalculator";
 import ReasonsToInvest from "@/components/ReasonToInvest";
@@ -9,14 +11,14 @@ import SimpleTable from "@/components/SimpleTable";
 import { RERA_NO, ReraLink } from "@/components/ProjectSnapshot";
 import { prose } from "@/utils/prose";
 
-export const metadata: Metadata = {
-  title: "CRC The Peridona Price List 2026 | 4, 4.5 & 5.5 BHK and Penthouse Costs",
+export const metadata: Metadata = pageMetadata({
+  title: "CRC The Peridona Price List 2026: ₹12.5 Cr* Onwards",
   description:
-    "Current pricing for CRC The Peridona, Jaypee Greens Greater Noida. Tentative ₹12.5 Cr* onwards by configuration, payment plan structure, booking amount and what's included.",
-  alternates: { canonical: "https://thecrcperidona.com/price" },
+    "CRC The Peridona price list for Jaypee Greens, Greater Noida: tentative ₹12.5 Cr* onwards by configuration, payment plans, booking amount and inclusions.",
+  path: "/price",
   keywords:
     "CRC The Peridona price, CRC The Peridona price list 2026, CRC The Peridona Greater Noida, CRC Peridona Jaypee Greens, luxury apartments Jaypee Greens price, CRC Group",
-};
+});
 
 const priceDrivers = [
   {
@@ -61,9 +63,35 @@ const extraCosts = [
   <><strong>Parking and power backup charges</strong> as specified</>,
 ];
 
+const jsonLd = [
+  breadcrumbs([{ name: "Price", path: "/price" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${ORIGIN}/price#product`,
+    name: "CRC The Peridona residences",
+    description:
+      "4, 4.5 and 5.5 BHK whole-floor residences and penthouses at CRC The Peridona, Jaypee Greens, Greater Noida. Tentative price ₹12.5 Cr* onwards.",
+    image: DEFAULT_OG_IMAGE,
+    url: `${ORIGIN}/price`,
+    brand: { "@type": "Brand", name: "CRC Group" },
+    category: "Residential apartments",
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "INR",
+      lowPrice: 125000000,
+      offerCount: 341,
+      availability: "https://schema.org/PreOrder",
+      url: `${ORIGIN}/price`,
+      description: "Tentative, excluding registration, stamp duty, GST and other statutory charges.",
+    },
+  },
+];
+
 export default function PricePage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageBanner
         eyebrow="Investment"
         title="Price List"

@@ -22,9 +22,9 @@ export default function Residences() {
       id="investment-benefits"
     >
       <div className="max-w-5xl mx-auto">
-        <h6 className="text-center uppercase mb-3" data-reveal style={{ color: "#c8922a", letterSpacing: "2.5px", fontSize: "11px", fontWeight: 600 }}>
+        <p className="text-center uppercase mb-3" data-reveal style={{ color: "#c8922a", letterSpacing: "2.5px", fontSize: "11px", fontWeight: 600 }}>
           For the chosen few
-        </h6>
+        </p>
         <h2
           className="text-center font-bold text-gray-900 mb-10"
           data-reveal

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { blogData } from "@/data/blogData";
+import { linkableBlogs } from "@/data/blogData";
 import NewsData from "@/data/newsData";
 
 interface RelatedPostsProps {
@@ -11,7 +11,7 @@ interface RelatedPostsProps {
 export default function RelatedPosts({ currentSlug }: RelatedPostsProps) {
   // Combine and sort all content
   const allPosts = [
-    ...blogData.map((b) => ({ ...b, type: "blogs" })),
+    ...linkableBlogs.map((b) => ({ ...b, type: "blog" })),
     ...NewsData.map((n) => ({ ...n, type: "news" })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 

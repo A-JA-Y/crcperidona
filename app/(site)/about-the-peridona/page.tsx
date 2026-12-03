@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, ORIGIN, PROJECT_RESIDENCE, breadcrumbs } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import PageBanner from "@/components/PageBanner";
 import AboutProject from "@/components/AboutProject";
@@ -12,12 +14,12 @@ import { prose } from "@/utils/prose";
 import visionImg from "@/assets-crc/vision.webp";
 import clubhouseImg from "@/assets-crc/clubhouse.webp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About CRC The Peridona | The Project, Vision & Developer",
   description:
-    "The story behind CRC The Peridona in Jaypee Greens, Greater Noida: 341 residences, seven towers, a global design team, and CRC Group's move into ultra luxury.",
-  alternates: { canonical: "https://thecrcperidona.com/about-the-peridona" },
-};
+    "About CRC The Peridona in Jaypee Greens, Greater Noida: 341 residences, seven towers, a global design team and CRC Group’s move into ultra luxury.",
+  path: "/about-the-peridona",
+});
 
 const numbers: [string, string][] = [
   ["Land parcel", "6.80 acres, inside the 452-acre Jaypee Greens golf township"],
@@ -73,9 +75,30 @@ const designers = [
   },
 ];
 
+const jsonLd = [
+  breadcrumbs([{ name: "About The Peridona", path: "/about-the-peridona" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: `${ORIGIN}/about-the-peridona`,
+    name: "About CRC The Peridona",
+    about: {
+      "@type": "ApartmentComplex",
+      ...PROJECT_RESIDENCE,
+      numberOfAccommodationUnits: 341,
+      additionalProperty: numbers.map(([name, value]) => ({
+        "@type": "PropertyValue",
+        name,
+        value,
+      })),
+    },
+  },
+];
+
 export default function AboutThePeridonaPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageBanner
         eyebrow="The Project"
         title="About The Peridona"

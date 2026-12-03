@@ -34,8 +34,16 @@ export default function HomeContent() {
   return (
     <section className={`${prose.section} bg-white`} id="about-crc-the-peridona">
       <div className={prose.inner}>
-        <h1 className={prose.h1}>CRC The Peridona: Where Greater Noida Stops Being Suburban</h1>
+        <h1 className={prose.h1}>
+          Worried about possession dates? Check the RERA-registered timeline
+        </h1>
+        <p className={prose.lead}>
+          CRC The Peridona is registered under UP RERA ({RERA_NO}), so you can verify the project
+          on <ReraLink /> before choosing a 4, 4.5 or 5.5 BHK golf-side home. Possession is declared
+          to UP RERA for February 2030.
+        </p>
 
+        <h2 className={`${prose.h2} mt-10`}>Where Greater Noida Stops Being Suburban</h2>
         <p className={prose.lead}>
           There is a difference between a large apartment and a private residence. The Peridona is
           built around that distinction.
@@ -63,6 +71,16 @@ export default function HomeContent() {
           cover that has had twenty-five years to mature. The Peridona adds 3.1 million sq ft of
           built-up area to that setting, and the vast majority of its own site stays as landscape,
           water bodies and open ground.
+        </p>
+        <p className={prose.p}>
+          Is Greater Noida a good place to live? For families who want space, it is one of the few
+          parts of the NCR where a mature golf township, wide roads and open green ground sit inside
+          the city rather than an hour beyond it — with Pari Chowk, the expressways and the metro
+          close by.
+        </p>
+        <p className={prose.p}>
+          For investment near Jewar Airport, the location is the point: the project sits about
+          35 km from Noida International Airport, on the Yamuna Expressway corridor that leads to it.
         </p>
         <p className={`${prose.p} font-semibold text-gray-900`}>Getting anywhere:</p>
         <SimpleTable

@@ -28,20 +28,24 @@ const workSans = Work_Sans({
 
 
 
+const HOME_TITLE = "CRC The Peridona: 4–5.5 BHK Golf Homes, Jaypee Greens";
+const HOME_DESCRIPTION =
+  "CRC The Peridona offers 341 golf-side homes in Jaypee Greens, Greater Noida: one per floor, 4 to 5.5 BHK from 4,950 sq ft, ₹12.5 Cr* onwards.";
+
+// Site-wide defaults. Every inner page sets its own title, description, canonical and
+// share preview through lib/seo.ts, so these only apply to the home page.
 export const metadata: Metadata = {
   metadataBase: new URL("https://thecrcperidona.com"),
-  title: "CRC The Peridona | Ultra Luxury 4, 4.5 & 5.5 BHK, Jaypee Greens Greater Noida",
-  description:
-    "341 residences inside the Jaypee Greens golf township. One home per floor, 4 to 5.5 BHK from 4,950 sq ft, ₹12.5 Cr* onwards. Check CRC The Peridona pricing, layouts and possession timeline.",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
 
   alternates: {
     canonical: "https://thecrcperidona.com/",
   },
 
   openGraph: {
-    title: "CRC The Peridona | Ultra Luxury 4, 4.5 & 5.5 BHK, Jaypee Greens Greater Noida",
-    description:
-      "341 residences inside the Jaypee Greens golf township. One home per floor, 4 to 5.5 BHK from 4,950 sq ft, ₹12.5 Cr* onwards. Check CRC The Peridona pricing, layouts and possession timeline.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: "https://thecrcperidona.com/",
     siteName: "CRC The Peridona",
     images: [
@@ -57,9 +61,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "CRC The Peridona Jaypee Greens Greater Noida",
-    description:
-      "Ultra-luxury golf course residences at Jaypee Greens, Greater Noida by CRC Group. ₹12.5 Cr* onwards.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["https://thecrcperidona.com/homeHero.webp"],
   },
 };
@@ -79,9 +82,13 @@ export default function RootLayout({
       className={`${inter.variable}  h-full antialiased light `}
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
-        <Suspense fallback={null}>
-          <Analytics />
-        </Suspense>
+        {/* Vercel Analytics only exists on Vercel. The site is served from Cloudflare, where
+            /_vercel/insights/script.js returns 404 and logs an error on every page. */}
+        {process.env.VERCEL ? (
+          <Suspense fallback={null}>
+            <Analytics />
+          </Suspense>
+        ) : null}
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

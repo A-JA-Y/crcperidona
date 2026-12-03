@@ -28,9 +28,9 @@ export default function WalkthroughSection() {
 
         {/* Heading */}
         <div className="text-center" data-reveal>
-          <h6 className="uppercase text-xs tracking-widest text-[#DCA54A] mb-3">
+          <p className="uppercase text-xs tracking-widest text-[#DCA54A] mb-3">
             Gallery
-          </h6>
+          </p>
 
           <h2 className="text-3xl   md:text-4xl font-bold text-gray-900">
             Experience The Peridona

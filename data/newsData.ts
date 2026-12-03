@@ -41,9 +41,9 @@ const NewsData: NewsMeta[] = [
     excerpt:
       "Greater Noida Authority approved a 3.58% circle rate hike after 9 years. Here is what the revision means for stamp duty, valuations and buyer sentiment at CRC The Peridona, Jaypee Greens — fresh off its Dubai unveiling and Rockwell Group clubhouse partnership.",
     metaTitle:
-      "Greater Noida Circle Rate Hike 2026 | Impact on CRC The Peridona Buyers",
+      "Greater Noida Circle Rate 2026: What It Means for Buyers",
     metaDescription:
-      "Greater Noida circle rates increased by 3.58% after 9 years. Explore how the revision affects luxury buyers at CRC The Peridona, Jaypee Greens — CRC Group's ultra-luxury project unveiled in Dubai with a Rockwell Group-designed clubhouse.",
+      "Greater Noida circle rates rose 3.58% after 9 years. How the 2026 revision changes stamp duty and valuations for buyers at CRC The Peridona, Jaypee Greens.",
     keywords: [
       "Greater Noida circle rate hike",
       "CRC The Peridona",

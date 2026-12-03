@@ -15,6 +15,7 @@ module.exports = {
     "/studio-check",
     "/studio-check/*",
     "/blog/placeholder",
+    "/thank-you",
   ],
 
   transform: async (config, path) => {

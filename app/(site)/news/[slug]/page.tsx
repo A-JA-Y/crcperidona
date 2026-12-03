@@ -2,7 +2,7 @@ import BlogContactForm from "@/components/BlogContactForm";
 import NewsData from "@/data/newsData";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
 
 type Params = Promise<{ slug: string }>;
 
@@ -159,40 +159,13 @@ export default async function NewsDetail({ params }: { params: Params }) {
 
   return (
     <>
-      {/* JSON-LD */}
-      {news.schemaMarkup && (
-        <Script
-          id="schema-jsonld"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(news.schemaMarkup),
-          }}
-        />
-      )}
-      {news?.faqSchema && (
-        <Script
-          id="schema-faq"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(news.faqSchema),
-          }}
-        />
-      )}
-
-      <Script
-        id="schema-article"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema),
-        }}
-      />
-
-      <Script
-        id="schema-breadcrumb"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
+      {/* JSON-LD: the post's own NewsArticle data when it has one, otherwise the generated one */}
+      <JsonLd
+        data={[
+          news.schemaMarkup ?? articleSchema,
+          breadcrumbSchema,
+          ...(news.faqSchema ? [news.faqSchema] : []),
+        ]}
       />
 
       <article className="w-full bg-white">
