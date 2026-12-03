@@ -84,12 +84,12 @@ const ContactForm = () => {
 
         {/* LEFT: Text Block */}
         <div className="md:w-1/3 flex-shrink-0">
-          <h3 className="text-xl font-bold text-gray-900 leading-tight">
+          <p className="text-xl font-bold text-gray-900 leading-tight">
             CRC The Peridona — Jaypee Greens, Greater Noida
-          </h3>
-          <h6 className="text-[#c8952a] mt-1 text-[0.9375rem]">
-            4, 4.5 & 5.5 BHK Ultra-Luxury Golf-side Residences
-          </h6>
+          </p>
+          <p className="text-[#8a6416] mt-1 text-[0.9375rem]">
+            4, 4.5 & 5.5 BHK Ultra-Luxury Golf-side Residences — luxury flats for sale in Greater Noida
+          </p>
           <p className="text-gray-700 text-sm mt-1">
             Every residence with 2-side views — Golf Course & Nature Park
           </p>
@@ -103,6 +103,8 @@ const ContactForm = () => {
             <input
               type="text"
               name="name"
+              aria-label="Your name"
+              autoComplete="name"
               value={formData.name}
               onChange={handleChange}
               placeholder="Your Name *"
@@ -120,6 +122,9 @@ const ContactForm = () => {
             <input
               type="text"
               name="phone"
+              aria-label="Phone number"
+              autoComplete="tel"
+              inputMode="tel"
               value={formData.phone}
               onChange={handleChange}
               placeholder="Phone Number *"
@@ -138,6 +143,8 @@ const ContactForm = () => {
             <input
               type="email"
               name="email"
+              aria-label="Email address"
+              autoComplete="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="Email ID *"

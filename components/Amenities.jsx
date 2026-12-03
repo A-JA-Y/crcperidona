@@ -95,9 +95,9 @@ export default function Amenities() {
 
         {/* Heading */}
         <div className="text-center" data-reveal>
-          <h6 className="text-[#DCA54A] uppercase mb-4">
+          <p className="text-[#DCA54A] uppercase mb-4">
             The Club &amp; The Rooftop
-          </h6>
+          </p>
           <h2 className="text-[#FDE6C0] text-3xl md:text-4xl lg:text-5xl font-bold leading-tight max-w-3xl mx-auto">
             Curated Amenities for a Life of Abundance
           </h2>

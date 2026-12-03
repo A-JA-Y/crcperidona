@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "News | CRC The Peridona, Jaypee Greens — Market & Project Updates",
+export const metadata: Metadata = pageMetadata({
+  title: "Jewar Airport News & Circle Rate Updates | CRC The Peridona",
   description:
-    "Latest news on CRC The Peridona at Jaypee Greens, Greater Noida — project milestones, construction progress, circle rate changes and NCR luxury market updates.",
-  alternates: { canonical: "https://thecrcperidona.com/news" },
-};
+    "Jewar Airport news, circle rate revisions, construction milestones and launch updates for CRC The Peridona at Jaypee Greens, reported as they happen.",
+  path: "/news",
+});
 
 export default function NewsLayout({
   children,

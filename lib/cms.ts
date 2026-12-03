@@ -144,3 +144,8 @@ export function splitLocale(segments: string[]): { locale: string; path: string 
   }
   return { locale: DEFAULT_LOCALE, path: `/${segments.join("/")}` };
 }
+/**
+ * The page template already renders the post's one <h1>. Studio bodies sometimes start
+ * with their own <h1>, which gives Google two main headings, so demote any in the body.
+ */
+export const demoteH1 = (html: string) => html.replace(/<(\/?)h1(?=[\s>])/gi, "<$1h2");

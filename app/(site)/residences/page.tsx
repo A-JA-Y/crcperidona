@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, PROJECT_RESIDENCE, breadcrumbs } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import PageBanner from "@/components/PageBanner";
 import ReasonsToInvest from "@/components/ReasonToInvest";
 import ModalWrapper from "@/components/ModalWrapper";
@@ -8,12 +10,12 @@ import SimpleTable from "@/components/SimpleTable";
 import { RERA_NO, ReraLink } from "@/components/ProjectSnapshot";
 import { prose } from "@/utils/prose";
 
-export const metadata: Metadata = {
-  title: "Residences at CRC The Peridona | 4, 4.5 & 5.5 BHK and Penthouses",
+export const metadata: Metadata = pageMetadata({
+  title: "Residences at CRC The Peridona: 4–5.5 BHK & Penthouses",
   description:
-    "Explore the home formats at CRC The Peridona, Jaypee Greens: whole-floor 4, 4.5 and 5.5 BHK residences from 4,950 sq ft and top-of-tower penthouses, each with a private lift lobby.",
-  alternates: { canonical: "https://thecrcperidona.com/residences" },
-};
+    "Residences at CRC The Peridona: 341 whole-floor 4, 4.5 and 5.5 BHK homes from 4,950 sq ft plus penthouses, each with a private lift lobby.",
+  path: "/residences",
+});
 
 const formats = [
   {
@@ -57,9 +59,25 @@ const formats = [
   },
 ];
 
+const jsonLd = [
+  breadcrumbs([{ name: "Residences", path: "/residences" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ApartmentComplex",
+    ...PROJECT_RESIDENCE,
+    numberOfAccommodationUnits: 341,
+    containsPlace: formats.map((f) => ({
+      "@type": "Apartment",
+      name: f.title,
+      description: f.spec,
+    })),
+  },
+];
+
 export default function ResidencesPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageBanner
         eyebrow="Residences"
         title="The Residences"

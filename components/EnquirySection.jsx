@@ -77,12 +77,11 @@ export default function EnquirySection({
               width={100}
               height={89}
               className="w-auto object-contain self-start max-w-[100px]"
-              priority
             />
           </div>
 
           {/* Heading */}
-          <h4 className={`${theme.textPrimary} font-semibold`}>{heading}</h4>
+          <h2 className={`${theme.textPrimary} font-semibold`}>{heading}</h2>
 
           {/* Body */}
           <p className={`${theme.fontBody} ${theme.textSecondary}`}>{body}</p>
@@ -104,10 +103,10 @@ export default function EnquirySection({
             </div>
           ) : (
             <>
-              <h6 className={`${theme.fontLabel} uppercase ${theme.accent} mb-3`}>Enquire Now</h6>
-              <h6 className={`${theme.fontSubheading} ${theme.textPrimary} mb-4`}>
+              <p className={`${theme.fontLabel} uppercase ${theme.accent} mb-3`}>Enquire Now</p>
+              <p className={`${theme.fontSubheading} ${theme.textPrimary} mb-4`}>
                 Wish to get a call back from our team? Fill in your details.
-              </h6>
+              </p>
 
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
                 <InputField

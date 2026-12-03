@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, DEVELOPER_ORG, ORIGIN, breadcrumbs } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Image, { type StaticImageData } from "next/image";
 import PageBanner from "@/components/PageBanner";
 import logo from "@/assets/crc-group-logo.png";
@@ -29,12 +31,12 @@ import mediaHt from "@/assets-crc/media_ht.png";
 import mediaGulfToday from "@/assets-crc/media_gulftoday.png";
 import mediaKhaleejTimes from "@/assets-crc/media_khaleejtimes.png";
 
-export const metadata: Metadata = {
-  title: "About CRC Group | Developer of CRC The Peridona, Greater Noida",
+export const metadata: Metadata = pageMetadata({
+  title: "About CRC Group, Developer of CRC Joyous | CRC The Peridona",
   description:
-    "CRC Group, the Noida-based developer behind CRC The Peridona at Jaypee Greens. Track record, leadership, delivered projects and the move into ultra-luxury housing.",
-  alternates: { canonical: "https://thecrcperidona.com/about-crc-group" },
-};
+    "CRC Group, the Noida-based developer behind CRC Joyous and CRC The Peridona: track record, leadership, delivered projects and its move into ultra-luxury.",
+  path: "/about-crc-group",
+});
 
 type DesignTeamMember = {
   name: string;
@@ -122,9 +124,30 @@ const mediaCoverage = [
   { name: "Khaleej Times", image: mediaKhaleejTimes },
 ];
 
+const jsonLd = [
+  breadcrumbs([{ name: "About CRC Group", path: "/about-crc-group" }]),
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: `${ORIGIN}/about-crc-group`,
+    name: "About CRC Group",
+    about: {
+      ...DEVELOPER_ORG,
+      founder: [
+        { "@type": "Person", name: "Kunal Bhalla", jobTitle: "Founder and CEO" },
+        { "@type": "Person", name: "Satish Garg", jobTitle: "Founder and Managing Director" },
+      ],
+      makesOffer: ["CRC The Peridona", "CRC Joyous", "CRC Sublimis", "CRC Maesta", "CRC The Flagship"].map(
+        (name) => ({ "@type": "Offer", itemOffered: { "@type": "Place", name } })
+      ),
+    },
+  },
+];
+
 export default function AboutCrcGroupPage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageBanner
         eyebrow="The Developer"
         title="About CRC Group"

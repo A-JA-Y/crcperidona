@@ -3,3 +3,19 @@
 # place, so browsers may keep them for a year (Vercel sends the same header itself).
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Static images, video and documents in public/ keep their names between deploys, so
+# cache them for 30 days (and let a stale copy serve while revalidating) instead of
+# re-downloading them on every visit.
+/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.ico
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.mp4
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.pdf
+  Cache-Control: public, max-age=604800
+/studio-blocks.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

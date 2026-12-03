@@ -152,6 +152,10 @@ export default function Footer() {
             Privacy Policy / Disclaimer
           </Link>
           <span className="text-white/20 hidden sm:inline">|</span>
+          <Link href="/terms-of-use" className="text-[#fff] text-xs hover:text-[#DCA54A] transition-colors">
+            Terms of Use
+          </Link>
+          <span className="text-white/20 hidden sm:inline">|</span>
           <a
             href="https://tracentobygaurs.com/"
             target="_blank"

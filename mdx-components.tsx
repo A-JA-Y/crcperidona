@@ -614,9 +614,9 @@ export function NewsPullQuote({ quote, cite }: { quote: string; cite: string }) 
 export function NewsHighlightBox({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="bg-[#f0faf4] border-[0.5px] border-[#a8d5b5] rounded-lg p-5 md:p-6 my-6">
-      <h4 className="font-sans text-[12px] font-[500] uppercase tracking-[0.06em] text-[#2e7d52] mb-3">
+      <p className="font-sans text-[12px] font-[500] uppercase tracking-[0.06em] text-[#2e7d52] mb-3">
         {title}
-      </h4>
+      </p>
       <ul className="list-disc pl-5 space-y-1">
         {items.map((item, i) => (
           <li key={i} className="text-[14px] leading-[1.7] text-gray-800" style={{ fontFamily: "'Source Serif 4', Georgia, serif" }}>

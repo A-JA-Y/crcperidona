@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   type CmsPage,
+  demoteH1,
   getPage,
   getPaths,
   splitLocale,
@@ -153,7 +154,7 @@ function ArticleView({ page }: { page: CmsPage }) {
         </nav>
       )}
 
-      <StudioBody html={page.contentHtml} />
+      <StudioBody html={demoteH1(page.contentHtml)} />
 
       {page.faqPlacement === "field" && page.faq && page.faq.length > 0 && (
         <section className="mt-12 border-t pt-8">
@@ -176,7 +177,7 @@ function ArticleView({ page }: { page: CmsPage }) {
 
 function HubView({ page }: { page: CmsPage }) {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <div className="mx-auto max-w-5xl px-4 py-12">
       <Breadcrumbs items={page.breadcrumbs} />
 
       <header className="mb-8">
@@ -193,7 +194,7 @@ function HubView({ page }: { page: CmsPage }) {
 
       {page.contentHtml && (
         <div className="mb-10">
-          <StudioBody html={page.contentHtml} />
+          <StudioBody html={demoteH1(page.contentHtml)} />
         </div>
       )}
 
@@ -218,7 +219,7 @@ function HubView({ page }: { page: CmsPage }) {
           ))}
         </section>
       )}
-    </main>
+    </div>
   );
 }
 

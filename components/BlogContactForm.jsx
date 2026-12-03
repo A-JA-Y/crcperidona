@@ -89,6 +89,8 @@ const BlogContactForm = () => {
           <input
             type="text"
             name="name"
+            aria-label="Your name"
+            autoComplete="name"
             value={formData.name}
             onChange={handleChange}
             placeholder="Your Name *"
@@ -104,6 +106,9 @@ const BlogContactForm = () => {
           <input
             type="text"
             name="phone"
+            aria-label="Phone number"
+            autoComplete="tel"
+            inputMode="tel"
             value={formData.phone}
             onChange={handleChange}
             placeholder="Phone Number *"
@@ -120,6 +125,8 @@ const BlogContactForm = () => {
           <input
             type="email"
             name="email"
+            aria-label="Email address"
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             placeholder="Email ID *"

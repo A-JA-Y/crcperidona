@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import ModalWrapper from "@/components/ModalWrapper";
 import StickyDownloadButton from "@/components/StickyButton";
@@ -7,15 +9,15 @@ import SimpleTable from "@/components/SimpleTable";
 import ProjectSnapshot, { RERA_NO, ReraLink } from "@/components/ProjectSnapshot";
 import { prose } from "@/utils/prose";
 
-const title = "CRC The Peridona Location | Jaypee Greens, Greater Noida Connectivity";
+const title = "CRC The Peridona Location: Jaypee Greens, Greater Noida";
 const description =
-  "CRC The Peridona sits at C1, Jaypee Greens, Greater Noida — 2 km from Pari Chowk, on the Yamuna Expressway, and around 35 km from Jewar Noida International Airport.";
+  "CRC The Peridona is at C1, Jaypee Greens, Greater Noida: 2 km from Pari Chowk, on the Yamuna Expressway and about 35 km from Jewar Airport.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "https://thecrcperidona.com/location-connectivity" },
-};
+  path: "/location-connectivity",
+});
 
 const townshipItems = [
   {
@@ -184,7 +186,15 @@ export default function LocationConnectivityPage() {
               Airport is set to become one of the largest in the world, and the corridor between
               Greater Noida and Jewar is where most of the region’s infrastructure spending is
               currently directed. Established addresses already sitting inside that catchment tend
-              to capture the benefit before newly launched ones do.
+              to capture the benefit before newly launched ones do. Read more in{" "}
+              <Link href="/blog/jewar-airport-crc-the-peridona-investment-2026" className={prose.link}>
+                Jewar Airport and CRC The Peridona
+              </Link>{" "}
+              and follow the latest{" "}
+              <Link href="/news" className={prose.link}>
+                Jewar Airport news
+              </Link>
+              .
             </p>
           </div>
         </div>

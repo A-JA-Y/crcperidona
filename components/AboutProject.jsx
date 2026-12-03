@@ -35,9 +35,9 @@ const AboutProject = ({heading}) => {
         <div className="w-full md:w-1/2 flex flex-col gap-4" data-reveal="right">
 
           {/* Tagline */}
-          <h6 className="text-[#c8952a] font-semibold text-xs tracking-widest uppercase">
+          <p className="text-[#8a6416] font-semibold text-xs tracking-widest uppercase">
             Live. More. — The Address of Abundance
-          </h6>
+          </p>
 
           {/* Title */}
          {heading ? ( <h1 className="text-4xl font-bold text-gray-900 leading-tight">
@@ -55,14 +55,15 @@ const AboutProject = ({heading}) => {
           </p>
 
           <p className="text-gray-600 text-sm leading-relaxed">
-            Choose from 4 BHK, 4.5 BHK and 5.5 BHK residences starting at 4,950
-            sq ft, each opening to 2-side views — the golf course on one side
+            Looking for 4 BHK flats in Jaypee Greens, Greater Noida? Choose from
+            4 BHK, 4.5 BHK and 5.5 BHK residences starting at 4,950 sq ft, each
+            opening to 2-side views — the golf course on one side
             and the 60-acre nature park on the other.
           </p>
 
           <p className="text-gray-600 text-sm leading-relaxed">
-            Crafted by CRC Group with a global design team, this is not just a
-            home — it is an address of abundance, made to Live. More.
+            The Peridona by CRC is crafted by CRC Group with a global design
+            team. This is not just a home — it is an address of abundance, made to Live. More.
           </p>
 
           {/* Checklist */}

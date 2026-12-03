@@ -30,9 +30,9 @@ export default function ReasonsToInvest() {
 
           {/* Left: Key Reasons */}
           <div data-reveal="left">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Key Reasons
-            </h4>
+            </h3>
 
             <ul className="space-y-4">
               {[
@@ -52,9 +52,9 @@ export default function ReasonsToInvest() {
 
           {/* Right: Additional Value */}
           <div data-reveal="right">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Additional Value
-            </h4>
+            </h3>
 
             <ul className="space-y-4">
               {[
