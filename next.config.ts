@@ -45,6 +45,14 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       { source: "/blogs/:slug", destination: "/blog/:slug", statusCode: 301 },
+
+      // Search Console "Not found (404)" report, Dec 2026.
+      // /the-peridona is an old address of the project page.
+      { source: "/the-peridona", destination: "/about-the-peridona", statusCode: 301 },
+      // Google read the RERA number "UPRERAPRJ298067/05/2025" as a relative URL and
+      // crawled /05 and /2025. There is nothing at those paths, so send them home.
+      { source: "/05", destination: "/", statusCode: 301 },
+      { source: "/2025", destination: "/", statusCode: 301 },
     ];
   },
 };
