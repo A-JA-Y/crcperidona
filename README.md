@@ -32,7 +32,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - `components/` — shared UI components (header, footer, hero, forms, modals)
 - `assets-crc/` — project imagery; `assets/` — brand logos
 - `data/` — navigation and content data
-- `public/` — static files (brochure, robots.txt, sitemap.xml, og image)
+- `public/` — static files (brochure, robots.txt, llms.txt, images). Do not put a `sitemap.xml` here: a static file shadows the dynamic `app/sitemap.ts` and freezes the sitemap at its last build.
 
 ## Deploying to Cloudflare
 
