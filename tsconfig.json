@@ -30,6 +30,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "data/blogData.ts", "data/blogData.ts", "next-sitemap.config.js"  ],
+, "data/blogData.ts", "data/blogData.ts" ],
   "exclude": ["node_modules"]
 }
