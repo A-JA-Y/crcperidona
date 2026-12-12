@@ -2,26 +2,16 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { BLOG_PATH, getCmsSitemap, urlOf } from "@/lib/cms";
 import { linkableBlogs } from "@/data/blogData";
+import NewsData from "@/data/newsData";
+import staticRoutes from "@/data/staticRoutes.generated.json";
 
 const ORIGIN = "https://thecrcperidona.com";
 
-// Hand-built pages. /thank-you is noindexed and deliberately left out.
-const STATIC_PATHS = [
-  "/about-the-peridona",
-  "/residences",
-  "/price",
-  "/floor-plans",
-  "/location-connectivity",
-  "/amenities",
-  "/about-crc-group",
-  "/contact-us",
-  "/news",
-  "/news/greater-noida-circle-rate-hike-crc-the-peridona-2026",
-  "/villa-vs-flat-jaypee-greens",
-  "/super-built-up-area-vs-carpet-area",
-  "/terms-of-use",
-  "/privacy-policy",
-];
+// Hand-built pages are discovered from app/(site) by scripts/generate-static-routes.mjs, which
+// runs before every build (and dev), so a new page.tsx is listed without editing anything here.
+// Pages that set `index: false` (e.g. /thank-you) are left out automatically.
+// Use this set only for a page that is indexable in code but must stay out of the sitemap.
+const EXCLUDED_PATHS = new Set<string>([]);
 
 // Posts that now 301-redirect elsewhere (next.config.ts) must not be listed.
 const REDIRECTED_POSTS = new Set(["crc-the-peridona-greater-noida-buyers-guide-2026"]);
@@ -54,12 +44,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }))
     : [];
 
-  return [
-    { url: ORIGIN },
-    ...STATIC_PATHS.map((p) => ({ url: `${ORIGIN}${p}` })),
-    { url: `${ORIGIN}${BLOG_PATH}` },
-    ...posts,
-    ...localPosts,
-    ...pages,
-  ];
+  // News posts come from data/newsData.ts, so adding one there lists it here.
+  const news = NewsData.map((n) => ({
+    url: `${ORIGIN}/news/${n.slug}`,
+    lastModified: n.updatedAt,
+  }));
+
+  const staticPages = staticRoutes
+    .filter((p) => !EXCLUDED_PATHS.has(p))
+    .map((p) => ({ url: `${ORIGIN}${p}` }));
+
+  const entries = [{ url: ORIGIN }, ...staticPages, ...posts, ...localPosts, ...news, ...pages];
+
+  // Guard against the same URL arriving from two sources.
+  const seen = new Set<string>();
+  return entries.filter((e) => !seen.has(e.url) && !!seen.add(e.url));
 }

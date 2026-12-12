@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/sync-studio-blocks.mjs",
+    "generate:routes": "node scripts/generate-static-routes.mjs",
+    "prebuild": "node scripts/generate-static-routes.mjs && node scripts/sync-studio-blocks.mjs",
+    "predev": "node scripts/generate-static-routes.mjs",
     "dev": "next dev",
     "build": "opennextjs-cloudflare build",
     "build:next": "next build",

@@ -51,4 +51,16 @@ To deploy from your own machine:
 npm run deploy
 ```
 
-The sitemap is served by `app/sitemap.ts`. Add new hand-built pages to its `STATIC_PATHS` list.
+## Sitemap
+
+`/sitemap.xml` is served dynamically by `app/sitemap.ts`. Nothing needs to be edited when content is added:
+
+| What you add | How it reaches the sitemap |
+| --- | --- |
+| Blog post in Growth Studio | Picked up from the CMS sitemap feed (refreshed by `/api/revalidate`, otherwise within 5 minutes) |
+| Blog post in `content/blogs` + `data/blogData.ts` | Read from `linkableBlogs` |
+| News post in `data/newsData.ts` | Read from `NewsData` |
+| CMS page in Growth Studio | Picked up from the CMS feed (noindex pages are skipped) |
+| New hand-built page (`app/(site)/<name>/page.tsx`) | `scripts/generate-static-routes.mjs` scans `app/(site)` before every `npm run dev` / `npm run build` and writes `data/staticRoutes.generated.json`. Commit that file with the page. |
+
+Pages that set `index: false` are skipped automatically. To keep an otherwise indexable page out, add its path to `EXCLUDED_PATHS` in `app/sitemap.ts`. Dynamic routes (`[slug]`) are never scanned; give them a data source like the news and blog ones.
