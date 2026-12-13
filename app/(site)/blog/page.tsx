@@ -15,7 +15,7 @@ async function PostGrid({
   if (!res.ok) return <CmsUnavailable />;
 
   const { items, pages } = res.data;
-  console.log(res.data)
+
   if (items.length === 0) {
     return <p className="py-12 text-center opacity-75">No posts yet.</p>;
   }
